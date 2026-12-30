@@ -1,12 +1,13 @@
 import React from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 import Login from "./components/auth/Login";
 import OAuthCallback from "./components/auth/OAuthCallback";
 import ForgotPassword from "./components/auth/ForgotPassword";
 import ResetPassword from "./components/auth/ResetPassword";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
-import RoleBasedHomeRedirect from "./components/auth/RoleBasedHomeRedirect";
+import { websiteRouteElements } from "./website/websiteRoutes.jsx";
+import WebsiteNotFoundPage from "./website/pages/WebsiteNotFoundPage.jsx";
 
 import AdminDashboard from "./components/Dashboard/admin/dashboard/AdminDashboard";
 import AdminUsersPage from "./components/Dashboard/admin/users/AdminUsersPage";
@@ -47,11 +48,39 @@ import {
   BOOK_MEETING_PATH,
 } from "./lib/clientRoutes";
 
+const SCHEDULER_PREFIXES = [
+  "/login",
+  "/auth",
+  "/register",
+  "/forgot-password",
+  "/reset-password",
+  "/admin",
+  "/client",
+  "/resourceperson",
+  "/doctor",
+  "/patient",
+  "/book",
+];
+
+function SchedulerPrompts() {
+  const { pathname } = useLocation();
+  const isScheduler = SCHEDULER_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+  );
+  if (!isScheduler) return null;
+  return (
+    <>
+      <InstallPWAPrompt />
+      <IOSInstallPrompt />
+    </>
+  );
+}
+
 function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<RoleBasedHomeRedirect />} />
+        {websiteRouteElements}
 
         <Route path="/login" element={<Login />} />
         <Route path="/auth/callback" element={<OAuthCallback />} />
@@ -187,11 +216,10 @@ function App() {
         <Route path="/doctor/detail/:id" element={<LegacyLumosDetailRedirect />} />
         <Route path="/doctor/:id" element={<LegacyLumosBookRedirect />} />
 
-        <Route path="*" element={<Navigate to={RESOURCE_PERSONS_PATH} replace />} />
+        <Route path="*" element={<WebsiteNotFoundPage />} />
       </Routes>
 
-      <InstallPWAPrompt />
-      <IOSInstallPrompt />
+      <SchedulerPrompts />
     </>
   );
 }

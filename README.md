@@ -1,16 +1,16 @@
 # Lumos
 
-This project combines the Lumos marketing website and the appointment scheduler into one app.
+This project combines the Lumos marketing website and the appointment scheduler into one React app.
+
+- `backend/` — API
+- `frontend/` — React app for the website and scheduler
+
+## Routes
 
 - `/` — company website
 - `/book` — book a meeting
 - `/login` — staff login
 - `/health` — API health check
-
-The original source folders are still here as backups:
-
-- `Lumos-Updated-main` — website
-- `lumos-appointment-main` — scheduler
 
 ## Run locally
 
@@ -31,5 +31,4 @@ npm run build
 npm start
 ```
 
-`npm start` serves the website, scheduler, and API together from the backend port.
-"# Lumos_Merged-" 
+`npm start` serves the React build, scheduler, and API together from the backend port.

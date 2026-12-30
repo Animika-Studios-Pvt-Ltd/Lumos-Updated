@@ -1,0 +1,20 @@
+.lumos-website {
+  font-family: "barlow-regular", Barlow, sans-serif;
+  color: #333;
+  background: #fff;
+}
+
+.lumos-website a {
+  text-decoration: none;
+}
+
+.lumos-website-body {
+  margin: 0;
+}
+
+/* Tailwind's .collapse utility sets visibility:collapse, which hides Bootstrap menus. */
+.lumos-website .collapse,
+.lumos-website .collapsing,
+.lumos-website .navbar-collapse {
+  visibility: visible !important;
+}

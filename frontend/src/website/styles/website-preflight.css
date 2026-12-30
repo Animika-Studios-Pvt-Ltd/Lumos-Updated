@@ -1,0 +1,20 @@
+/* Restore Lumos/Bootstrap defaults that Tailwind preflight overrides.
+   Loaded before page CSS so later rules can still set display or weight. */
+
+.lumos-website img,
+.lumos-website svg,
+.lumos-website video,
+.lumos-website canvas,
+.lumos-website audio,
+.lumos-website iframe,
+.lumos-website embed,
+.lumos-website object {
+  display: inline;
+  vertical-align: middle;
+}
+
+.lumos-website p,
+.lumos-website li,
+.lumos-website label {
+  font-weight: 400;
+}

@@ -1,22 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const WEBSITE_ROOT = path.resolve(__dirname, '../website');
 const FRONTEND_DIST = path.resolve(__dirname, '../frontend/dist');
-
-const SPA_PREFIXES = [
-  '/login',
-  '/auth',
-  '/register',
-  '/forgot-password',
-  '/reset-password',
-  '/admin',
-  '/client',
-  '/resourceperson',
-  '/doctor',
-  '/patient',
-  '/book',
-];
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -38,12 +23,6 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2',
   '.map': 'application/json',
 };
-
-function isSpaPath(pathname) {
-  return SPA_PREFIXES.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
-  );
-}
 
 function safeJoin(root, requestPath) {
   const resolved = path.resolve(root, `.${requestPath}`);
@@ -68,27 +47,8 @@ function sendFile(res, filePath) {
   res.sendFile(filePath);
 }
 
-function resolveWebsiteFile(pathname) {
-  if (pathname === '/' || pathname === '/index.html') {
-    return existingFile(path.join(WEBSITE_ROOT, 'index.html'));
-  }
-
-  const direct = safeJoin(WEBSITE_ROOT, pathname);
-  if (direct && existingFile(direct)) return direct;
-
-  if (!path.extname(pathname)) {
-    const htmlPath = safeJoin(WEBSITE_ROOT, `${pathname.replace(/\/$/, '')}.html`);
-    if (htmlPath && existingFile(htmlPath)) return htmlPath;
-  }
-
-  return null;
-}
-
 function canServeMergedApp() {
-  return (
-    existingFile(path.join(FRONTEND_DIST, 'index.html')) &&
-    existingFile(path.join(WEBSITE_ROOT, 'index.html'))
-  );
+  return Boolean(existingFile(path.join(FRONTEND_DIST, 'index.html')));
 }
 
 function attachMergedApp(app) {
@@ -104,34 +64,23 @@ function attachMergedApp(app) {
 
     const pathname = decodeURIComponent((req.path || '/').split('?')[0]);
 
+    if (pathname.startsWith('/api') || pathname === '/health') {
+      next();
+      return;
+    }
+
     if (pathname.length > 1 && pathname.endsWith('/')) {
       res.redirect(302, pathname.slice(0, -1));
       return;
     }
 
-    if (isSpaPath(pathname)) {
-      const distFile = safeJoin(FRONTEND_DIST, pathname);
-      if (distFile && existingFile(distFile)) {
-        sendFile(res, distFile);
-        return;
-      }
-      sendFile(res, path.join(FRONTEND_DIST, 'index.html'));
+    const distFile = safeJoin(FRONTEND_DIST, pathname);
+    if (distFile && existingFile(distFile) && path.extname(pathname)) {
+      sendFile(res, distFile);
       return;
     }
 
-    const distAsset = safeJoin(FRONTEND_DIST, pathname);
-    if (distAsset && existingFile(distAsset) && path.extname(pathname)) {
-      sendFile(res, distAsset);
-      return;
-    }
-
-    const websiteFile = resolveWebsiteFile(pathname);
-    if (websiteFile) {
-      sendFile(res, websiteFile);
-      return;
-    }
-
-    next();
+    sendFile(res, path.join(FRONTEND_DIST, 'index.html'));
   });
 
   return true;
