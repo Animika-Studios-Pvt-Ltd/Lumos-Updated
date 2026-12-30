@@ -1,0 +1,130 @@
+/* Matches lumos.in .copy footer bar */
+.lumos-footer-copy {
+  background: #dbdcde;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 20px 0;
+  margin-top: auto;
+  width: 100%;
+}
+
+.lumos-footer-copy__text {
+  margin: 0;
+  color: #333333;
+  font-family: "Figtree", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.lumos-footer-copy__social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.lumos-footer-copy__social a {
+  color: rgb(101, 101, 101);
+  text-decoration: none;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.lumos-footer-copy__social a:hover {
+  color: rgb(101, 101, 101);
+}
+
+.lumos-footer-copy__social i {
+  font-size: 20px;
+  padding: 0;
+  color: inherit;
+}
+
+.lumos-footer-copy__break,
+.lumos-footer-copy__break--narrow {
+  display: none;
+}
+
+.lumos-footer-copy__company {
+  white-space: nowrap;
+}
+
+@media (max-width: 845px) {
+  .lumos-footer-copy {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.25rem 1rem;
+  }
+
+  .lumos-footer-copy__text {
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .lumos-footer-copy__break {
+    display: inline;
+  }
+
+  .lumos-footer-copy__social {
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .lumos-footer-copy__social i {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .lumos-footer-copy {
+    padding: 1.25rem 12px;
+  }
+
+  .lumos-footer-copy__text {
+    font-size: 14px;
+  }
+
+  .lumos-footer-copy__social i {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 402px) {
+  .lumos-footer-copy {
+    padding: 1rem 10px;
+  }
+
+  .lumos-footer-copy__text {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .lumos-footer-copy__break--narrow {
+    display: inline;
+  }
+
+  .lumos-footer-copy__social i {
+    font-size: 16px;
+  }
+}
+
+.lumos-footer-copy .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

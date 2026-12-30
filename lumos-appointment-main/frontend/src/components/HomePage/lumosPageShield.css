@@ -1,0 +1,54 @@
+/**
+ * Protect appointment pages from Bootstrap (loaded for marketing navbar only).
+ */
+.lumos-appointment-surface .doctor-list-grid {
+  align-items: start !important;
+}
+
+.lumos-appointment-surface .doctor-list-card {
+  height: auto !important;
+  min-height: 0 !important;
+  align-self: start !important;
+  background-color: #fffbf0 !important;
+}
+
+.lumos-appointment-surface .doctor-list-card__header {
+  height: 11.5rem !important;
+  min-height: 11.5rem !important;
+  max-height: 11.5rem !important;
+  flex-shrink: 0 !important;
+}
+
+.lumos-appointment-surface .doctor-list-card__body {
+  flex: 0 0 auto !important;
+  flex-grow: 0 !important;
+}
+
+.lumos-appointment-surface .doctor-list-card__actions {
+  flex-shrink: 0 !important;
+  margin-top: 0 !important;
+}
+
+.lumos-appointment-surface .doctor-list-card__actions > a,
+.lumos-appointment-surface .doctor-list-card__actions > a:hover,
+.lumos-appointment-surface .doctor-list-card__actions > a:focus {
+  text-decoration: none !important;
+  display: inline-flex !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+  font-weight: 700 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  line-height: normal !important;
+}
+
+@media (min-width: 640px) {
+  .lumos-appointment-surface .doctor-list-card__header {
+    height: 13rem !important;
+    min-height: 13rem !important;
+    max-height: 13rem !important;
+  }
+}

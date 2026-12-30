@@ -1,0 +1,768 @@
+/* --------------------- LUMOS CONTACT PAGE SECTION ------------------------- */
+.lumos-contact-page {
+  padding: 40px 0;
+}
+
+.lumos-contact-page .heading {
+  margin-bottom: 45px;
+  position: relative;
+  border-bottom: 2px solid #f37022;
+  padding-bottom: 20px;
+}
+
+.lumos-contact-page .heading h1 {
+  font-family: "barlowcondensed-medium";
+  font-size: 96px;
+  color: #f37022;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1;
+}
+
+.lumos-contact-page .heading p {
+  font-family: "barlow-regular";
+  font-size: 20px;
+  color: #111111;
+  line-height: 1.4;
+  margin: 0;
+}
+
+@media (max-width: 991px) {
+  .lumos-contact-page .heading {
+    padding-bottom: 15px;
+  }
+  .lumos-contact-page .heading h1 {
+    font-size: 72px;
+  }
+  .lumos-contact-page .heading p {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 767px) {
+  .lumos-contact-page .heading {
+    padding-bottom: 10px;
+  }
+  .lumos-contact-page .heading h1 {
+    font-size: 54px;
+  }
+  .lumos-contact-page .heading p {
+    font-size: 16px;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 576px) {
+  .lumos-contact-page .heading h1 {
+    font-size: 42px;
+  }
+  .lumos-contact-page .heading p {
+    font-size: 15px;
+    margin-top: 2px;
+  }
+}
+
+/* Base card styling shared across layout blocks */
+.lumos-contact-page .contact-info-card,
+.lumos-contact-page .contact-map-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.lumos-contact-page .contact-info-card,
+.lumos-contact-page .contact-map-card {
+  margin-bottom: 30px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.lumos-contact-page .contact-info-card:hover,
+.lumos-contact-page .contact-map-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+}
+
+.lumos-contact-page .contact-info-card {
+  padding: 20px 30px;
+}
+
+.lumos-contact-page .contact-map-card {
+  padding: 10px;
+  overflow: hidden;
+}
+
+.lumos-contact-page .contact-form-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0px 0px;
+}
+
+.lumos-contact-page .contact-column-left {
+  margin-bottom: 24px;
+}
+
+@media (min-width: 992px) {
+  .lumos-contact-page .contact-column-left {
+    margin-bottom: 0;
+    padding-right: 40px;
+  }
+  .lumos-contact-page .contact-column-right {
+    padding-left: 40px;
+  }
+}
+
+.lumos-contact-page .submit-btn-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+
+.lumos-contact-page .contact-form-card h3 {
+  font-family: "barlowcondensed-medium";
+  text-transform: uppercase;
+  color: #111;
+  letter-spacing: 0.5px;
+}
+
+.lumos-contact-page .contact-form-intro {
+  font-family: "figtree-light";
+  font-size: 15px;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  border-left: 3px solid #f37022;
+  padding-left: 15px;
+}
+
+.lumos-contact-page .contact-info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lumos-contact-page .contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+.lumos-contact-page .contact-info-item:last-child {
+  margin-bottom: 0;
+}
+
+.lumos-contact-page .contact-info-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(243, 112, 34, 0.08),
+    rgba(251, 170, 79, 0.08)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 18px;
+  flex-shrink: 0;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.lumos-contact-page .contact-info-item:hover .contact-info-icon {
+  background: linear-gradient(135deg, #f37022, #fbaa4f);
+  transform: scale(1.05);
+}
+
+.lumos-contact-page .contact-info-icon i {
+  color: #f37022;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.lumos-contact-page .contact-info-item:hover .contact-info-icon i {
+  color: #ffffff;
+}
+
+.lumos-contact-page .contact-info-content {
+  flex-grow: 1;
+}
+
+.lumos-contact-page .contact-info-content h4 {
+  font-family: "barlow-regular";
+  font-size: 15px;
+  text-transform: uppercase;
+  color: #222;
+  margin: 0 0 4px 0;
+  letter-spacing: 0.5px;
+}
+
+.lumos-contact-page .contact-info-content p {
+  font-family: "figtree-light";
+  font-size: 16px;
+  color: #666;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Book a Meeting Button inside Contact Info Card */
+.lumos-contact-page .contact-meeting-btn-wrap {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(243, 112, 34, 0.25);
+  display: flex;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.lumos-contact-page .btn-book-meeting {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(45deg, #f37022, #fbaa4f);
+  color: #ffffff;
+  font-family: "barlow-semi-bold", "barlow-regular", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 11px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(242, 111, 23, 0.25);
+  transition: all 0.3s ease;
+  line-height: 1.2;
+}
+
+.lumos-contact-page .btn-book-meeting:hover {
+  background: linear-gradient(45deg, #e56417, #f99c37);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(242, 111, 23, 0.35);
+}
+
+.lumos-contact-page .btn-book-meeting i {
+  font-size: 15px;
+  margin-right: 8px;
+}
+
+/* Map Card and Bouncing Pin Styling */
+.lumos-contact-page .contact-custom-map {
+  display: block;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fdfcf9;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  height: 320px;
+  width: 100%;
+}
+
+.lumos-contact-page .contact-form-card h3 {
+  font-size: 36px;
+  color: #111;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  letter-spacing: 0.5px;
+}
+
+/* Form Element Wrappers */
+.lumos-contact-page .input-group-custom {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.lumos-contact-page .input-group-custom i {
+  position: absolute;
+  left: 0px;
+  top: 12px;
+  color: #f37022;
+  font-size: 15px;
+  transition: color 0.3s ease;
+}
+
+.lumos-contact-page .input-group-custom textarea ~ i {
+  top: 15px;
+}
+
+.lumos-contact-page .input-group-custom input,
+.lumos-contact-page .input-group-custom select,
+.lumos-contact-page .input-group-custom textarea {
+  width: 100%;
+  padding: 12px 0px 8px 28px;
+  border: none;
+  border-bottom: 1px solid #f37022;
+  background-color: transparent;
+  border-radius: 0px;
+  font-family: "figtree-light";
+  font-size: 15px;
+  color: #333;
+  font-weight: normal;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+  margin-bottom: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lumos-contact-page .input-group-custom select {
+  color-scheme: light;
+}
+
+/* Custom Autofill overrides to prevent blue backgrounds */
+.lumos-contact-page .input-group-custom input:-webkit-autofill,
+.lumos-contact-page .input-group-custom select:-webkit-autofill,
+.lumos-contact-page .input-group-custom textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #333 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.lumos-contact-page .input-group-custom textarea {
+  resize: vertical !important;
+}
+
+.lumos-contact-page .input-group-custom input::placeholder,
+.lumos-contact-page .input-group-custom textarea::placeholder {
+  color: #999 !important;
+  font-weight: 300 !important;
+}
+
+/* Custom select container styles */
+.lumos-contact-page .custom-select-container {
+  cursor: pointer;
+}
+
+.lumos-contact-page .custom-select-trigger {
+  width: 100% !important;
+  padding: 12px 0px 8px 28px !important;
+  border-bottom: 1px solid #f37022 !important;
+  font-family: "figtree-light";
+  font-size: 15px !important;
+  color: #999 !important;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.lumos-contact-page .custom-select-container.active .custom-select-trigger {
+  border-bottom: 1.5px solid #f37022 !important;
+}
+
+.lumos-contact-page .custom-select-container.selected .custom-select-trigger {
+  color: #333 !important;
+}
+
+.lumos-contact-page .custom-options-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: none;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  border-radius: 0 0 8px 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  z-index: 100;
+  display: none;
+  max-height: 250px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ccc #f1f1f1;
+}
+
+.lumos-contact-page .custom-options-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lumos-contact-page .custom-options-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.lumos-contact-page .custom-options-list::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.lumos-contact-page .custom-options-list::-webkit-scrollbar-thumb:hover {
+  background: #f37022;
+}
+
+.lumos-contact-page .custom-select-container.active .custom-options-list {
+  display: block;
+}
+
+.lumos-contact-page .custom-options-list li {
+  padding: 10px 16px;
+  font-family: "figtree-light";
+  font-size: 14.5px;
+  color: #333;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+  text-align: left;
+}
+
+.lumos-contact-page .custom-options-list li:hover {
+  background-color: #f37022;
+  color: #ffffff;
+}
+
+.lumos-contact-page .custom-options-list li.selected {
+  background-color: #f37022;
+  color: #ffffff;
+}
+
+.lumos-contact-page .input-group-custom.select-wrapper::after {
+  content: "\f078";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  font-size: 12px;
+  color: #888;
+  position: absolute;
+  right: 0px;
+  top: 14px;
+  pointer-events: none;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.lumos-contact-page .select-wrapper.custom-select-container.active::after {
+  color: #f37022;
+  transform: rotate(180deg);
+}
+
+/* Form Element Focus Rules */
+.lumos-contact-page .input-group-custom input:focus,
+.lumos-contact-page .input-group-custom select:focus,
+.lumos-contact-page .input-group-custom textarea:focus {
+  border-bottom: 1.5px solid #f37022;
+  background-color: transparent;
+  outline: none;
+  box-shadow: none;
+}
+
+.lumos-contact-page .input-group-custom input:focus ~ i,
+.lumos-contact-page .input-group-custom select:focus ~ i,
+.lumos-contact-page .input-group-custom textarea:focus ~ i {
+  color: #f37022;
+}
+
+.lumos-contact-page .g-recaptcha,
+.lumos-contact-page .cf-turnstile {
+  margin: 15px 0 25px 0;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Submit Button Rules */
+.lumos-contact-page button[type="submit"] {
+  background: linear-gradient(135deg, #f37022, #fbaa4f);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  font-family: "barlow-semi-bold";
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 15px rgba(243, 112, 34, 0.25);
+  margin: 0;
+}
+
+.lumos-contact-page button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(243, 112, 34, 0.35);
+  background: linear-gradient(135deg, #e05e10, #fa9b3b);
+}
+
+.lumos-contact-page button[type="submit"]:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(243, 112, 34, 0.2);
+}
+
+.lumos-contact-page button[type="submit"]:disabled {
+  background: #e0e0e0;
+  color: #a0a0a0;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Form Success/Error Alert Message */
+.lumos-contact-page #form-message {
+  margin-top: 20px;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-family: "figtree-light";
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lumos-contact-page#inner-padding {
+  padding-bottom: 40px;
+}
+
+@media (max-width: 991px) {
+  .lumos-contact-page {
+    padding: 30px 0;
+  }
+
+  .lumos-contact-page .heading {
+    margin-bottom: 25px;
+  }
+
+  .lumos-contact-page .heading h1 {
+    font-size: 44px;
+  }
+
+  .lumos-contact-page .contact-info-card {
+    padding: 20px 25px;
+    margin-bottom: 25px;
+  }
+
+  .lumos-contact-page .contact-map-card {
+    margin-bottom: 0px;
+  }
+
+  .lumos-contact-page .contact-column-left {
+    margin-bottom: 25px;
+  }
+
+  .lumos-contact-page .contact-form-card {
+    padding: 10px 0px;
+  }
+
+  .lumos-contact-page .contact-form-card h3 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .lumos-contact-page {
+    padding: 25px 0;
+  }
+
+  .lumos-contact-page .heading {
+    margin-bottom: 20px;
+  }
+
+  .lumos-contact-page .heading h1 {
+    font-size: 38px;
+  }
+
+  .lumos-contact-page .contact-info-card {
+    padding: 20px;
+  }
+
+  .lumos-contact-page .contact-form-card {
+    padding: 10px 0px;
+  }
+
+  .lumos-contact-page .contact-info-card,
+  .lumos-contact-page .contact-column-left {
+    margin-bottom: 20px;
+  }
+
+  .lumos-contact-page .contact-form-card h3 {
+    font-size: 26px;
+    margin-bottom: 15px;
+  }
+
+  .lumos-contact-page .contact-info-content h4 {
+    font-size: 14px;
+  }
+
+  .lumos-contact-page .contact-info-content p {
+    font-size: 15px;
+  }
+
+  .lumos-contact-page .input-group-custom {
+    margin-bottom: 18px;
+  }
+
+  .lumos-contact-page .input-group-custom i {
+    top: 10px;
+    font-size: 14px;
+  }
+
+  .lumos-contact-page .input-group-custom textarea ~ i {
+    top: 13px;
+  }
+
+  .lumos-contact-page .input-group-custom input,
+  .lumos-contact-page .input-group-custom select,
+  .lumos-contact-page .input-group-custom textarea,
+  .lumos-contact-page .custom-select-trigger {
+    padding: 10px 0px 6px 24px;
+    font-size: 14px;
+  }
+
+  .lumos-contact-page .input-group-custom.select-wrapper::after {
+    right: 0px;
+    top: 10px;
+  }
+}
+
+@media (max-width: 575px) {
+  .lumos-contact-page {
+    padding: 15px 0;
+  }
+
+  .lumos-contact-page .heading {
+    margin-bottom: 15px;
+  }
+
+  .lumos-contact-page .heading h1 {
+    font-size: 32px;
+  }
+
+  .lumos-contact-page .contact-info-card {
+    padding: 20px 15px;
+  }
+
+  .lumos-contact-page .contact-form-card {
+    padding: 10px 0px;
+  }
+
+  .lumos-contact-page .contact-info-card,
+  .lumos-contact-page .contact-column-left {
+    margin-bottom: 15px;
+  }
+
+  .lumos-contact-page .contact-form-card h3 {
+    font-size: 24px;
+  }
+
+  .lumos-contact-page .contact-info-icon {
+    width: 28px;
+    height: 28px;
+    margin-right: 10px;
+  }
+
+  .lumos-contact-page .contact-info-icon i {
+    font-size: 12px;
+  }
+
+  .lumos-contact-page .contact-info-item {
+    margin-bottom: 18px;
+  }
+
+  .lumos-contact-page .contact-custom-map {
+    height: 280px;
+  }
+
+  .lumos-contact-page .contact-map-badge {
+    top: 15px;
+    left: 15px;
+    padding: 5px 12px;
+    font-size: 11px;
+  }
+
+  .lumos-contact-page#inner-padding {
+    padding-bottom: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lumos-contact-page .heading {
+    margin-bottom: 10px;
+  }
+
+  .lumos-contact-page .heading h1 {
+    font-size: 28px;
+  }
+
+  .lumos-contact-page .contact-form-card h3 {
+    font-size: 22px;
+  }
+
+  .lumos-contact-page .contact-info-card {
+    padding: 15px;
+  }
+
+  .lumos-contact-page .contact-form-card {
+    padding: 10px 0px;
+  }
+
+  .lumos-contact-page .contact-info-card,
+  .lumos-contact-page .contact-column-left {
+    margin-bottom: 12px;
+  }
+
+  .lumos-contact-page .contact-info-content h4 {
+    font-size: 13px;
+  }
+
+  .lumos-contact-page .contact-info-content p {
+    font-size: 14px;
+  }
+
+  .lumos-contact-page .contact-custom-map {
+    height: 240px;
+  }
+
+  .lumos-contact-page .input-group-custom {
+    margin-bottom: 16px;
+  }
+
+  .lumos-contact-page .input-group-custom i {
+    top: 8px;
+    font-size: 13px;
+  }
+
+  .lumos-contact-page .input-group-custom textarea ~ i {
+    top: 11px;
+  }
+
+  .lumos-contact-page .input-group-custom input,
+  .lumos-contact-page .input-group-custom select,
+  .lumos-contact-page .input-group-custom textarea,
+  .lumos-contact-page .custom-select-trigger {
+    padding: 8px 0px 6px 22px;
+    font-size: 13.5px;
+  }
+
+  .lumos-contact-page .input-group-custom.select-wrapper::after {
+    right: 0px;
+    top: 8px;
+    font-size: 10px;
+  }
+
+  .lumos-contact-page#inner-padding {
+    padding-bottom: 20px;
+  }
+}
+
+.lumos-contact-page .fa-phone {
+  transform: scaleX(-1);
+  display: inline-block;
+}
